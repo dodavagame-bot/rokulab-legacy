@@ -1,0 +1,42 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>RokuLab Legacy</title><style>*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#0a0a0a;color:#fff}
+header{padding:22px;border-bottom:3px solid #e10600;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+h1{margin:0;font-size:34px;letter-spacing:1px}h1 span{color:#e10600}.sub{color:#bbb}
+main{max-width:1100px;margin:auto;padding:20px;display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:800px){main{grid-template-columns:1fr}}
+.card{background:#151515;border:1px solid #333;border-radius:14px;padding:18px}
+label{display:block;margin:14px 0 6px;color:#ddd}input[type=range]{width:100%;accent-color:#e10600}
+select,button{background:#222;color:#fff;border:1px solid #555;border-radius:9px;padding:11px 14px;font-size:16px;cursor:pointer}
+button.red{background:#e10600;border-color:#e10600;font-weight:bold}button.on{border-color:#e10600;color:#ff5a4d}
+.big{font-size:30px;font-weight:bold}.red{color:#ff3b2f}.muted{color:#aaa;line-height:1.5}
+table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid #333;padding:9px;text-align:left}
+svg{width:100%;height:auto;background:#0d0d0d;border:1px solid #333;border-radius:12px}
+footer{text-align:center;color:#888;padding:22px}.row{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+pre{background:#000;border:1px solid #333;padding:14px;overflow:auto;border-radius:10px;color:#9f9}
+</style></head>
+<body><header><div><h1>RokuLab <span>Legacy</span></h1><div class="sub">Roku + Fire TV Stick home controller simulator and legal setup guide</div></div><div class="red"><b>LEGACY</b></div></header>
+<main><section class="card"><h2>TV simulator</h2><svg viewBox="0 0 400 240">
+<rect x="30" y="20" width="340" height="180" rx="12" fill="#111" stroke="#fff" stroke-width="4"/>
+<text id="tvApp" x="200" y="100" fill="#fff" font-size="34" text-anchor="middle">HOME</text>
+<text id="tvInfo" x="200" y="140" fill="#e10600" font-size="20" text-anchor="middle">Volume 20</text>
+<rect x="180" y="205" width="40" height="18" fill="#fff"/></svg>
+<p class="muted">Practice remote. This page does not control a real TV.</p></section>
+<section class="card"><h2>Remote</h2><div class="row">
+<button data-k="power">Power</button><button data-k="home">Home</button><button data-k="back">Back</button></div>
+<div class="row"><button data-k="up">▲</button><button data-k="ok" class="red">OK</button><button data-k="down">▼</button></div>
+<div class="row"><button data-k="vol-">Vol −</button><button data-k="vol+">Vol +</button><button data-k="mute">Mute</button></div>
+<div class="row"><button data-app="YouTube">YouTube</button><button data-app="Netflix">Netflix</button>
+<button data-app="Spotify">Spotify</button><button data-app="Games">Games</button></div></section>
+<section class="card"><h2>Roku setup, legal way</h2><p class="muted">1. Plug Roku into TV HDMI + power.
+2. Same Wi-Fi as phone. 3. Roku app, sign in your account. 4. Settings, System, Screen mirroring.
+Only control your own devices on your own Wi-Fi.</p></section>
+<section class="card"><h2>Fire TV Stick setup</h2><p class="muted">1. HDMI + power. 2. Pair remote: hold Home 10 seconds.
+3. Sign in your Amazon account. 4. Settings, Display, HDMI CEC on.
+No bypass, no free paid apps, no hacking other people.</p></section></main><footer>Built for learning. Professional legacy style.</footer>
+<script>let vol=20,on=true,app='HOME';const $=id=>document.getElementById(id);
+function show(){$('tvApp').textContent=on?app:'OFF';$('tvInfo').textContent=on?'Volume '+vol:'';}
+document.querySelectorAll('[data-app]').forEach(b=>b.onclick=()=>{app=b.dataset.app;on=true;show();});
+document.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{const k=b.dataset.k;
+if(k==='power')on=!on;if(k==='home')app='HOME';if(k==='back')app='HOME';
+if(k==='vol+')vol=Math.min(100,vol+5);if(k==='vol-')vol=Math.max(0,vol-5);if(k==='mute')vol=0;
+if(k==='ok')app=app+' ▶';show();});show();</script></body></html>
